@@ -1,0 +1,7 @@
+{
+  "name": "@your-org/create-shopify-app",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": { "create-shopify-app": "./index.mjs" },
+  "files": ["index.mjs", "patch.mjs", "overlay"]
+}
