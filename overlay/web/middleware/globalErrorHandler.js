@@ -1,5 +1,5 @@
 // test log added
-import AppError from "./AppError.js";
+import AppError from "./appError.js";
 
 const sendError = (error, res) => {
   if (!(error instanceof AppError)) {
