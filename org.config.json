@@ -1,7 +1,7 @@
 {
   "web": {
     "dependencies": ["joi", "mongoose"],
-    "devDependencies": ["jest"],
+    "devDependencies": ["jest", "cross-env"],
     "scripts": {
       "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
       "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch",
