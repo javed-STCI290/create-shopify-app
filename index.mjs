@@ -32,7 +32,7 @@ const appDir = path.resolve(created[0]);
 // 3. Copy org files (web/middlewares/...)
 fs.cpSync(path.join(here, "overlay"), appDir, { recursive: true, force: true });
 
-// 4. Wire the error handler into web/index.js
+// 4. Wire the imports and other code into web/index.js
 patchIndex(appDir);
 
 // 5. Install npm packages the org code needs (empty for now)

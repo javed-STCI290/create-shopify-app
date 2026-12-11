@@ -22,14 +22,14 @@ export function patchIndex(appDir) {
   src = insert(
     src,
     `import PrivacyWebhookHandlers from "./privacy.js";`,
-    `import globalErrorHandler from "./middlewares/globalErrorHandler.js";`,
+    `import globalErrorHandler from "./middlewares/globalErrorHandler.js";\nimport indexRouter from "./routes/indexRouter.js";\nimport { connectDB } from "./config/database.js";\n`,
     "after",
   );
 
   src = insert(
     src,
-    `import globalErrorHandler from "./middlewares/globalErrorHandler.js";`, // added just above
-    `import { connectDB } from "./config/database.js";`,
+    `app.use(express.json());`,
+    `app.use("/api/index", indexRouter);`,
     "after",
   );
 
