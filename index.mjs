@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { patchIndex } from "./patch.mjs";
+import { installOrgPackages } from "./packages.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const name = process.argv[2];
@@ -28,19 +29,13 @@ const created = fs.readdirSync(".").filter(
 if (created.length !== 1) throw new Error("Could not find the generated app folder");
 const appDir = path.resolve(created[0]);
 
-// 3. Copy org files (web/middleware/...)
+// 3. Copy org files (web/middlewares/...)
 fs.cpSync(path.join(here, "overlay"), appDir, { recursive: true, force: true });
 
 // 4. Wire the error handler into web/index.js
 patchIndex(appDir);
 
 // 5. Install npm packages the org code needs (empty for now)
-const orgDeps = [];
-if (orgDeps.length) {
-  execSync(`npm install ${orgDeps.join(" ")}`, {
-    cwd: path.join(appDir, "web"),
-    stdio: "inherit",
-  });
-}
+installOrgPackages(appDir, path.join(here, "org.config.json"));
 
-console.log(`\n✔ ${created[0]} created with Shopify's latest template + org middleware`);
+console.log(`\n✔ ${created[0]} created with Shopify's latest template`);
